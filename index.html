@@ -132,7 +132,7 @@ button:disabled{opacity:.45;cursor:default}
 (function () {
   "use strict";
 
-  var VERSION = "2026-12-25.2";   // shown on the start screen; change it with every update (date.number)
+  var VERSION = "2026-12-25.3";   // shown on the start screen; change it with every update (date.number)
 
   var KEY_GAME = "hh.game.v2";
   var KEY_PLAYED = "hh.played.v2";
@@ -363,7 +363,10 @@ button:disabled{opacity:.45;cursor:default}
         '<p class="muted" style="font-size:15px;margin:0">I sidan: musiken spelas här och titeln syns aldrig. YouTube Music-appen: telefonen vänds nedåt och låten öppnas i appen, där titeln syns.</p>' +
       "</div>" +
       '<div style="margin-top:16px"><button class="primary" id="start"' + (setup.players.length ? "" : " disabled") + ">Starta spelet</button></div>" +
-      '<div class="footer-actions"><button class="linkish" id="reset-played">Glöm vilka låtar som spelats</button><span class="muted" style="font-size:15px;padding:6px 0">v. ' + VERSION + "</span></div>";
+      '<div class="footer-actions" style="align-items:center"><span class="muted" style="font-size:15px">Version ' + VERSION + "</span>" +
+        '<button class="secondary small" id="update">Uppdatera</button></div>' +
+      '<p class="muted" id="update-msg" role="status" style="font-size:15px;margin:6px 0 0;text-align:right"></p>' +
+      '<button class="linkish" id="reset-played" style="margin-top:12px">Glöm vilka låtar som spelats</button>';
   }
 
   function renderScores() {
@@ -462,6 +465,25 @@ button:disabled{opacity:.45;cursor:default}
   // ---------- event binding ----------
   function on(id, ev, fn) { var el = document.getElementById(id); if (el) el.addEventListener(ev, fn); }
 
+  // fetch the page past the phone's saved copy; played songs and names are not touched
+  function updateApp() {
+    var btn = document.getElementById("update"), page = location.pathname;
+    function say(text) {
+      var m = document.getElementById("update-msg"); if (m) m.textContent = text;
+      if (btn) btn.disabled = false;
+    }
+    say("Söker efter ny version …"); btn.disabled = true;
+    fetch(page, { cache: "reload" })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(function (html) {
+        var m = html.match(/var VERSION = "([^"]+)"/);
+        if (!m) throw new Error("no version");
+        if (m[1] === VERSION) { say("Du har redan den senaste versionen."); return; }
+        location.replace(page + "?v=" + encodeURIComponent(m[1]));
+      })
+      .catch(function () { say("Det gick inte att uppdatera. Kontrollera nätet och försök igen."); });
+  }
+
   function bindSetup() {
     function add() {
       var inp = document.getElementById("new-name"), v = inp.value.trim();
@@ -477,6 +499,7 @@ button:disabled{opacity:.45;cursor:default}
     on("target", "change", function (e) { setup.target = +e.target.value; save(KEY_SETUP, setup); });
     on("mode", "change", function (e) { setup.mode = e.target.value; save(KEY_SETUP, setup); });
     on("start", "click", startGame);
+    on("update", "click", updateApp);
     on("reset-played", "click", function () {
       if (!confirm("Alla låtar blir ospelade igen och kan komma tillbaka. Fortsätta?")) return;
       played = []; save(KEY_PLAYED, played); render();
