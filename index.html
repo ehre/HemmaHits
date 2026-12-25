@@ -132,6 +132,8 @@ button:disabled{opacity:.45;cursor:default}
 (function () {
   "use strict";
 
+  var VERSION = "2026-12-25.2";   // shown on the start screen; change it with every update (date.number)
+
   var KEY_GAME = "hh.game.v2";
   var KEY_PLAYED = "hh.played.v2";
   var KEY_SETUP = "hh.setup.v1";
@@ -361,7 +363,7 @@ button:disabled{opacity:.45;cursor:default}
         '<p class="muted" style="font-size:15px;margin:0">I sidan: musiken spelas här och titeln syns aldrig. YouTube Music-appen: telefonen vänds nedåt och låten öppnas i appen, där titeln syns.</p>' +
       "</div>" +
       '<div style="margin-top:16px"><button class="primary" id="start"' + (setup.players.length ? "" : " disabled") + ">Starta spelet</button></div>" +
-      '<div class="footer-actions"><button class="linkish" id="reset-played">Glöm vilka låtar som spelats</button></div>';
+      '<div class="footer-actions"><button class="linkish" id="reset-played">Glöm vilka låtar som spelats</button><span class="muted" style="font-size:15px;padding:6px 0">v. ' + VERSION + "</span></div>";
   }
 
   function renderScores() {
