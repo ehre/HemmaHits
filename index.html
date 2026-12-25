@@ -118,6 +118,8 @@ button:disabled{opacity:.45;cursor:default}
 .ins{width:40px;height:40px;border:2px dashed var(--line);border-radius:10px;background:transparent;padding:0;color:var(--muted);font-size:20px;font-weight:600}
 .ins.sel{width:auto;padding:0 14px;background:var(--accent);color:var(--accent-ink);border:2px solid var(--accent);font-size:17px}
 .toggle{margin-top:10px}
+.version{margin-top:20px;font-size:12px;color:var(--muted)}
+.version button{background:none;color:inherit;font-size:inherit;font-weight:400;padding:10px 8px;margin:-10px -8px}
 #sheet{position:fixed;inset:0;z-index:20;display:none;background:rgba(10,15,30,.45);align-items:flex-end;justify-content:center}
 #sheet .inner{background:var(--bg);width:100%;max-width:560px;max-height:85%;overflow-y:auto;border-radius:22px 22px 0 0;padding:20px 16px calc(24px + env(safe-area-inset-bottom,0px))}
 .notice{background:var(--sun);color:#18213A;border-radius:12px;padding:10px 14px;font-size:15px;margin-bottom:12px}
@@ -132,7 +134,7 @@ button:disabled{opacity:.45;cursor:default}
 (function () {
   "use strict";
 
-  var VERSION = "2026-12-25.3";   // shown on the start screen; change it with every update (date.number)
+  var VERSION = "2026-12-25.4";   // shown on the start screen; change it with every update (date.number)
 
   var KEY_GAME = "hh.game.v2";
   var KEY_PLAYED = "hh.played.v2";
@@ -363,10 +365,8 @@ button:disabled{opacity:.45;cursor:default}
         '<p class="muted" style="font-size:15px;margin:0">I sidan: musiken spelas här och titeln syns aldrig. YouTube Music-appen: telefonen vänds nedåt och låten öppnas i appen, där titeln syns.</p>' +
       "</div>" +
       '<div style="margin-top:16px"><button class="primary" id="start"' + (setup.players.length ? "" : " disabled") + ">Starta spelet</button></div>" +
-      '<div class="footer-actions" style="align-items:center"><span class="muted" style="font-size:15px">Version ' + VERSION + "</span>" +
-        '<button class="secondary small" id="update">Uppdatera</button></div>' +
-      '<p class="muted" id="update-msg" role="status" style="font-size:15px;margin:6px 0 0;text-align:right"></p>' +
-      '<button class="linkish" id="reset-played" style="margin-top:12px">Glöm vilka låtar som spelats</button>';
+      '<div class="footer-actions"><button class="linkish" id="reset-played">Glöm vilka låtar som spelats</button></div>' +
+      '<div class="version">v. ' + VERSION + ' · <button id="update">Uppdatera</button><div id="update-msg" role="status"></div></div>';
   }
 
   function renderScores() {
